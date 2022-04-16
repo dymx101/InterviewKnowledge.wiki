@@ -30,7 +30,7 @@ func valueDidChange(from old: Equatable, to new: Equatable) {
 Self or associated type requirements.
 ```
 ### 3. Associated typed protocol, can't be referenced directly.
-Same reason as above.
+Same reason `Question #2` as above.
 ```
 // What's wrong with this code
 protocol Loadable {
