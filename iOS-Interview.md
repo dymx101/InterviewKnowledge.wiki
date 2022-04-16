@@ -29,3 +29,18 @@ func valueDidChange(from old: Equatable, to new: Equatable) {
 // Error: Protocol 'Equatable' can only be used as a generic constraint because it has
 Self or associated type requirements.
 ```
+### 3. Associated typed protocol, can't be referenced directly.
+Same reason as above.
+```
+// What's wrong with this code
+protocol Loadable {
+    associatedtype Target
+    func load() -> Target
+}
+
+func loadTarget(from loadable: Loadable) {
+  let target = loadable.load()
+  ...
+}
+// Error: Protocol 'Loadable' can only be used as a generic constraint because it has Self or associated type requirements
+```
